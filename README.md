@@ -1,6 +1,6 @@
 [![Turki Control — DualSense to Xbox 360](docs/turki-control.png)](https://github.com/Hxaal/TurkiControl/releases/latest)
 
-<p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/download/v0.2.4/TurkiControl.exe">تحميل البرنامج · Download for Windows x64</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/tag/v0.2.4">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a></p>
+<p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/download/v0.2.4/TurkiControl.exe">Download for Windows x64 · تحميل البرنامج&lrm;</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/tag/v0.2.4">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a></p>
 
 ## شغّل يد PS5 على ويندوز
 
