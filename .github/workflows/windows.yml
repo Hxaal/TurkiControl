@@ -1,0 +1,42 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch and verify pinned inputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force vendor | Out-Null
+          $package = 'nefarius.vigem.client.1.21.256.nupkg'
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/nefarius.vigem.client/1.21.256/$package" -OutFile client.zip
+          Expand-Archive client.zip -DestinationPath client
+          $dll = 'vendor/Nefarius.ViGEm.Client.dll'
+          Copy-Item client/lib/netstandard2.0/Nefarius.ViGEm.Client.dll $dll
+          if ((Get-FileHash $dll).Hash -ne '4458301000B732D115521E99F9936F4EDB70D6CEB3036EF158715E0E6B8902E0') { throw 'Client hash mismatch' }
+          $driver = 'vendor/ViGEmBus_1.22.0.exe'
+          Invoke-WebRequest 'https://github.com/nefarius/ViGEmBus/releases/download/v1.22.0/ViGEmBus_1.22.0_x64_x86_arm64.exe' -OutFile $driver
+          if ((Get-FileHash $driver).Hash -ne '89220A7865076B342892F98865F3499FB7C4CFD673159E89D352C360FD014C6A') { throw 'Driver hash mismatch' }
+      - name: Build and run embedded checks
+        shell: cmd
+        run: call build.cmd
+      - name: Confirm all 12 synthetic mapping tests passed
+        shell: pwsh
+        run: |
+          $p = Start-Process '.\dist\TurkiControl.exe' -ArgumentList test -Wait -PassThru -RedirectStandardOutput test.log
+          $result = Get-Content test.log -Raw
+          Write-Output $result
+          if ($p.ExitCode -ne 0 -or $result -notmatch '(?m)^12 passed\s*$') { throw 'Mapping tests failed' }
