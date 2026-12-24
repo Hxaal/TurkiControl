@@ -1,10 +1,22 @@
-# Turki Control
+[![Turki Control — DualSense to Xbox 360](docs/turki-control.png)](https://github.com/Hxaal/TurkiControl/releases/latest)
 
-**Use a PS5 DualSense controller in Windows games that expect an Xbox 360 controller.** Turki Control reads USB or Bluetooth input and maps sticks, triggers, the D-pad and buttons to a virtual Xbox 360 controller using ViGEmBus. The mapping runs locally, with no account, server or database.
+<p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/download/v0.2.4/TurkiControl.exe">تحميل البرنامج · Download for Windows x64</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/tag/v0.2.4">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a></p>
 
-**تركي كنترول** يحوّل مدخلات يد بلايستيشن 5 إلى يد Xbox 360 افتراضية على ويندوز. شبّك اليد بالسلك أو بالبلوتوث، شغّل البرنامج واضغط أي زر. إذا كان التعريف غير موجود، راجع طلب تثبيته أولًا.
+## شغّل يد PS5 على ويندوز
 
-## [Download TurkiControl.exe for Windows x64](https://github.com/Hxaal/TurkiControl/releases/download/v0.2.4/TurkiControl.exe)
+إذا كانت لعبتك تتعرّف على يد Xbox 360، يحوّل **تركي كنترول** ضغطات يد DualSense إلى مدخلات يد Xbox افتراضية على جهازك. يعمل بدون حساب أو اتصال بالإنترنت.
+
+1. وصّل اليد بسلك USB أو اربطها من إعدادات البلوتوث في ويندوز.
+2. افتح البرنامج واضغط أي زر. إذا احتجت تعريف ViGEmBus، راجع طلب التثبيت قبل الموافقة. توقّف دعم التعريف، وملف البرنامج نفسه غير موقّع رقميًا.
+3. إذا ظهرت عبارة «المحاكاة تعمل»، افتح اللعبة واترك البرنامج شغّالًا. تقدر تتأكد من استجابة الأزرار عبر «اختبار ويندوز».
+
+## Button guide · دليل الأزرار
+
+![زر إكس يقابل A والدائرة B والمربع X والمثلث Y](docs/buttons.svg)
+
+The game may show Xbox prompts. Press the corresponding DualSense button above. **L1 / R1** map to **LB / RB**, and **L2 / R2** map to **LT / RT**.
+
+## Windows setup
 
 1. Use Windows x64 with .NET Framework 4.8. Download the executable under Releases. The source archives are for developers.
 2. Connect your DualSense via USB or pair it in Windows Bluetooth settings.
@@ -35,3 +47,8 @@ Run **build.cmd** from Command Prompt. It uses the .NET Framework C# compiler, e
 ## Attribution
 
 Independent compatibility project. Sony, PlayStation, DualSense, Microsoft and Xbox names identify compatible products. No affiliation or endorsement is implied. See [NOTICE.txt](NOTICE.txt) for third-party licenses. These licenses apply to the named components only.
+
+
+## Feedback
+
+If Turki Control helped you play a game, a star helps others find it. For a bug report, include the game, Windows version, USB or Bluetooth connection and what happened. Leave out account details and device identifiers.
