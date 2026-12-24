@@ -189,7 +189,7 @@ class Bridge:Form {
 
  Label input,output,values,pressed;
  Button start;
- string dll=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Nefarius.ViGEm.Client.dll");
+ string dll=Bundle.Client;
  Color mint=Color.FromArgb(97,238,199);
  Label Line(string text,int y,int size,Color color){
   var l=new Label{Text=text,Bounds=new Rectangle(24,y,492,36),TextAlign=ContentAlignment.MiddleCenter,Font=new Font("Segoe UI",size,FontStyle.Bold),ForeColor=color};
@@ -219,7 +219,7 @@ class Bridge:Form {
    launchOnce=false;
    if(running){Stop();return;}
    if(connected==""){output.Text="وصّل اليد واضغط زر أولًا";return;}
-   if(!HasDriver()){MessageBox.Show("ViGEmBus must be installed separately.");if(!HasDriver())return;}
+   if(!HasDriver()){Bundle.Setup();if(!HasDriver())return;}
    start.Enabled=false;
    try{
     if(connected==""||IsDisposed)return;
@@ -227,7 +227,7 @@ class Bridge:Form {
    }catch(Exception ex){Stop();output.Text="تعذّر تشغيل المحاكاة • افحص التعريف ثم أعد المحاولة";MessageBox.Show("تعذّر الاتصال بيد Xbox الافتراضية. تأكد من اكتمال تثبيت التعريف وأغلق برامج المحاكاة الأخرى ثم أعد المحاولة.\n"+ex.GetBaseException().Message,"Turki Control");}
    finally{start.Enabled=true;}
   };
-  Btn("Driver status",24,345,236,Color.LightSteelBlue).Click+=delegate{if(!HasDriver())MessageBox.Show("ViGEmBus must be installed separately.");else MessageBox.Show("ViGEmBus is installed.");};
+  Btn("التعريف والتراخيص",24,345,236,Color.LightSteelBlue).Click+=delegate{if(!HasDriver())Bundle.Setup();else Bundle.Notices();};
   Btn("اختبار ويندوز",280,345,236,Color.LightSteelBlue).Click+=delegate{Launch(Path.Combine(Environment.SystemDirectory,"control.exe"),"joy.cpl");};
   Btn("عرض تقرير الدعم على جهازي",24,480,492,Color.LightSteelBlue).Click+=delegate{
    string build=Convert.ToString(Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuildNumber","?"));
@@ -255,7 +255,7 @@ class Bridge:Form {
  void Stop(){if(IsDisposed)return;receiver.Invoke(new Action(receiver.Halt));running=false;start.Text="تشغيل محاكاة إكس بوكس";output.Text="وضع اختبار الأزرار";}
  [STAThread] static int Main(string[] args){
   if(args.Length>0&&args[0]=="test"){
-    int tests=0;
+   Bundle.Test(); int tests=0;
    foreach(int size in new[]{64,78,10}){
     byte[] b=new byte[size];b[0]=(byte)(size==78?49:1);
     int a=size==78?2:1,k=a+(size==10?4:7),t=a+(size==10?7:4);
@@ -278,7 +278,7 @@ class Bridge:Form {
   if(!first){MessageBox.Show("البرنامج يعمل بالفعل. افتح نافذته من شريط المهام.","Turki Control");return 0;}
   Application.EnableVisualStyles();
 
-  try{if(!HasDriver())MessageBox.Show("ViGEmBus is required for output.");}catch(Exception ex){MessageBox.Show(ex.Message,"Turki Control");return 2;}
+  try{Bundle.Prepare();if(!HasDriver())Bundle.Setup();}catch(Exception ex){MessageBox.Show(ex.Message,"Turki Control");return 2;}
   using(var bridge=new Bridge()){
    if(args.Length==1&&args[0]=="smoke"){bridge.Shown+=delegate{bridge.Close();};}
    Application.Run(bridge);
@@ -286,10 +286,3 @@ class Bridge:Form {
   }
  }
 }
-
-
-
-
-
-
-
