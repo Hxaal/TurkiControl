@@ -2,3 +2,6 @@
 !.gitignore
 !README.md
 !Bridge.cs
+!Bundle.cs
+!NOTICE.txt
+!build.cmd
