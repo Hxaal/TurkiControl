@@ -1,6 +1,6 @@
 [![Turki Control — DualSense to Xbox 360](docs/turki-control.png)](https://github.com/Hxaal/TurkiControl/releases/latest)
 
-<p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/download/v0.2.4/TurkiControl.exe">Download for Windows x64 · تحميل البرنامج&lrm;</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/tag/v0.2.4">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a></p>
+<p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/latest/download/TurkiControl.exe">Download for Windows x64 · تحميل البرنامج&lrm;</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/latest">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a> &nbsp; · &nbsp; <a href="https://www.instagram.com/ql1ik/">Instagram @ql1ik</a></p>
 
 ## شغّل يد PS5 على ويندوز
 
@@ -48,7 +48,14 @@ Run **build.cmd** from Command Prompt. It uses the .NET Framework C# compiler, e
 
 Independent compatibility project. Sony, PlayStation, DualSense, Microsoft and Xbox names identify compatible products. No affiliation or endorsement is implied. See [NOTICE.txt](NOTICE.txt) for third-party licenses. These licenses apply to the named components only.
 
+## Support & feedback · الدعم والاقتراحات
 
-## Feedback
+<p align="center"><a href="https://www.instagram.com/ql1ik/"><img src="docs/instagram.svg" width="280" alt="Instagram @ql1ik"></a></p>
 
-If Turki Control helped you play a game, a star helps others find it. For a bug report, include the game, Windows version, USB or Bluetooth connection and what happened. Leave out account details and device identifiers.
+عندك فكرة لتحسين البرنامج أو حاب تتعاون معي؟ تواصل معي على [إنستغرام](https://www.instagram.com/ql1ik/). وإذا ساعدك البرنامج، تقدر تدعمه بالضغط على ⭐ **Star** أعلى الصفحة.
+
+For support, feature ideas or collaboration, message [@ql1ik on Instagram](https://www.instagram.com/ql1ik/). If Turki Control helped you, give the project a ⭐ **Star**.
+
+For bugs, [open an issue](https://github.com/Hxaal/TurkiControl/issues) with the game name, Windows version, USB or Bluetooth connection and what happened. Leave out private information.
+
+The optional Instagram button opens your browser after confirmation. The app never sends a message or attaches a diagnostic report. Controller mapping works offline.

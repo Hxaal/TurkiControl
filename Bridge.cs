@@ -13,7 +13,7 @@ using System.Text;
 
 [assembly: AssemblyTitle("Turki Control")]
 [assembly: AssemblyProduct("Turki Control")]
-[assembly: AssemblyVersion("0.2.4.0")]
+[assembly: AssemblyVersion("0.2.5.0")]
 struct Pad {
  public ushort buttons;
  public byte lt,rt;
@@ -204,7 +204,7 @@ class Bridge:Form {
   try{Process.Start(target,args);}catch{MessageBox.Show("افتح يدويًا من ويندوز"+Environment.NewLine+(args==""?target:args),"Turki Control");}
  }
  public Bridge(){
-  Text="Turki Control   /   0.2.4";ClientSize=new Size(540,540);StartPosition=FormStartPosition.CenterScreen;
+  Text="Turki Control   /   0.2.5";ClientSize=new Size(540,540);StartPosition=FormStartPosition.CenterScreen;
   FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;BackColor=Color.FromArgb(17,23,35);
   Line("TURKI CONTROL",18,21,mint);Line("DualSense    →    Xbox 360",55,11,Color.Silver);
   input=Line("وصّل اليد بالسلك أو البلوتوث واضغط أي زر",105,14,Color.White);
@@ -229,10 +229,16 @@ class Bridge:Form {
   };
   Btn("التعريف والتراخيص",24,345,236,Color.LightSteelBlue).Click+=delegate{if(!HasDriver())Bundle.Setup();else Bundle.Notices();};
   Btn("اختبار ويندوز",280,345,236,Color.LightSteelBlue).Click+=delegate{Launch(Path.Combine(Environment.SystemDirectory,"control.exe"),"joy.cpl");};
-  Btn("عرض تقرير الدعم على جهازي",24,480,492,Color.LightSteelBlue).Click+=delegate{
+  var contact=Btn("Instagram  @ql1ik",280,480,236,mint);
+  contact.AccessibleDescription="الدعم والاقتراحات عبر إنستغرام";
+  contact.Click+=delegate{
+   if(MessageBox.Show("فتح حساب @ql1ik على إنستغرام للدعم والاقتراحات؟\nلن يرسل البرنامج تقرير جهازك أو أي رسالة.","Turki Control",MessageBoxButtons.YesNo,MessageBoxIcon.Question)==DialogResult.Yes)
+    Launch("https://www.instagram.com/ql1ik/","");
+  };
+  Btn("تقرير الدعم المحلي",24,480,236,Color.LightSteelBlue).Click+=delegate{
    string build=Convert.ToString(Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion","CurrentBuildNumber","?"));
    bool driver=Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\ViGEmBus")!=null;
-   string report="Turki Control 0.2.4 | Windows x64 build "+build+"\nDualSense: "+(connected==""?"—":connected)+"\nViGEmBus: "+(driver?"Detected":"Not detected")+"\nClient DLL: "+(File.Exists(dll)?"Yes":"No")+"\n"+receiver.Timing();
+   string report="Turki Control 0.2.5 | Windows x64 build "+build+"\nDualSense: "+(connected==""?"—":connected)+"\nViGEmBus: "+(driver?"Detected":"Not detected")+"\nClient DLL: "+(File.Exists(dll)?"Yes":"No")+"\n"+receiver.Timing();
    if(MessageBox.Show(report+"\n\nهل تريد نسخ التقرير؟ لن يتم إرساله تلقائيًا.","Turki Control",MessageBoxButtons.YesNo)==DialogResult.Yes)Clipboard.SetText(report);
   };
   Boot();
