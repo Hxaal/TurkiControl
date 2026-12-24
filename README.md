@@ -57,5 +57,3 @@ Independent compatibility project. Sony, PlayStation, DualSense, Microsoft and X
 For support, feature ideas or collaboration, message [@ql1ik on Instagram](https://www.instagram.com/ql1ik/). If Turki Control helped you, give the project a ⭐ **Star**.
 
 For bugs, [open an issue](https://github.com/Hxaal/TurkiControl/issues) with the game name, Windows version, USB or Bluetooth connection and what happened. Leave out private information.
-
-The optional Instagram button opens your browser after confirmation. The app never sends a message or attaches a diagnostic report. Controller mapping works offline.
