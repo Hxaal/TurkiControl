@@ -1,3 +1,5 @@
+[![Windows build and tests](https://github.com/Hxaal/TurkiControl/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Hxaal/TurkiControl/actions/workflows/windows.yml) [![CodeQL](https://github.com/Hxaal/TurkiControl/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Hxaal/TurkiControl/actions/workflows/github-code-scanning/codeql)
+
 [![Turki Control — DualSense to Xbox 360](docs/turki-control.png)](https://github.com/Hxaal/TurkiControl/releases/latest)
 
 <p align="center"><strong><a href="https://github.com/Hxaal/TurkiControl/releases/latest/download/TurkiControl.exe">Download for Windows x64 · تحميل البرنامج&lrm;</a></strong> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/releases/latest">Release notes &amp; SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/Hxaal/TurkiControl/issues">Report an issue</a> &nbsp; · &nbsp; <a href="https://www.instagram.com/ql1ik/">Instagram @ql1ik</a></p>
